@@ -1,0 +1,10 @@
+/* The Quote button's small raised surface, placed over the page by `quote-selection.tsx`. */
+
+.popup {
+	position: fixed;
+	z-index: 1;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	box-shadow: var(--semantic-shadow-popup);
+}
