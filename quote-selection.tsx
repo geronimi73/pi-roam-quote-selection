@@ -91,16 +91,19 @@ function usePassage(view: Element): Passage | undefined {
 /** The room between the button and the passage, and between the button and the view's edges. */
 const GAP = 8;
 
-/** Puts `button` above the passage's first line, or below its last on touch and where there is no room above. */
+/**
+ * Puts `button` above the passage's first line, or below its last where there is no room; on a touch screen just above
+ * the composer, clear of the system's own menu beside the selection.
+ */
 function place(button: HTMLElement, { first, last }: Passage, view: Element): void {
 	const edges = view.getBoundingClientRect();
 	const { width, height } = button.getBoundingClientRect();
+	const composer = view.querySelector("[data-composer-field]")?.getBoundingClientRect();
 	const above = first.top - height - GAP;
-	const below = last.bottom + GAP;
-	// A touch screen shows its own menu above a selection.
-	const touch = matchMedia("(pointer: coarse)").matches;
-	const top = !touch && above >= edges.top ? above : below;
-	const line = top === above ? first : last;
+	const fits = above >= edges.top;
+	const touch = composer !== undefined && matchMedia("(pointer: coarse)").matches;
+	const line = touch ? composer : fits ? first : last;
+	const top = touch ? composer.top - height - GAP : fits ? above : last.bottom + GAP;
 	const left = line.left + line.width / 2 - width / 2;
 	button.style.top = `${clamp(top, edges.top + GAP, edges.bottom - height - GAP)}px`;
 	button.style.left = `${clamp(left, edges.left + GAP, edges.right - width - GAP)}px`;
